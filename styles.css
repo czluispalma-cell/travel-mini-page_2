@@ -1,0 +1,50 @@
+/* Basic styling */
+:root {
+  --bg: #f7f7fb;
+  --surface: #ffffff;
+  --text: #12141a;
+  --muted: #5e6673;
+  --primary: #2563eb;
+  --border: #e5e7eb;
+  --shadow: 0 6px 20px rgba(17, 24, 39, 0.08);
+}
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.summary {
+  padding: 1rem;
+  background: var(--surface);
+  display: grid;
+  gap: 1rem;
+}
+.container { padding: 1rem; }
+.section { margin: 1.5rem 0; }
+.grid { display: grid; gap: 1rem; }
+.card {
+  background: var(--surface);
+  padding: 1rem;
+  border-radius: .8rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.bigline { font-size: 1.2rem; font-weight: 700; }
+.app-footer {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: .5rem;
+}
+.foot-action { background: none; border: none; text-align: center; }

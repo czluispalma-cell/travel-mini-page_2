@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luis – Travel Mini Page</title>
+  <meta name="description" content="Compact, mobile-first travel dashboard for quick access to flights, hotel, transport, and documents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <div class="trip-title">
+      <span class="flag">🇩🇪</span>
+      <h1>Berlin Weekend</h1>
+    </div>
+    <button class="mode-toggle" id="modeToggle"><i class="fa-solid fa-moon"></i></button>
+  </header>
+
+  <section class="summary">
+    <div class="summary-item"><i class="fa-solid fa-calendar-day"></i><div><div class="label">Dates</div><div class="value">Fri 14 → Sun 16 Mar 2026</div></div></div>
+    <div class="summary-item"><i class="fa-solid fa-user"></i><div><div class="label">Traveler</div><div class="value">Luis Palma</div></div></div>
+    <div class="summary-item"><i class="fa-solid fa-clock"></i><div><div class="label">Time zone</div><div class="value">CET</div></div></div>
+  </section>
+
+  <nav class="docs-quickbar">
+    <a class="doc-pill"><i class="fa-solid fa-passport"></i> Passport</a>
+    <a class="doc-pill"><i class="fa-solid fa-file-shield"></i> Insurance</a>
+    <a class="doc-pill"><i class="fa-solid fa-file-pdf"></i> Boarding Pass (PDF)</a>
+    <a class="doc-pill"><i class="fa-solid fa-qrcode"></i> QR Tickets</a>
+  </nav>
+
+  <main id="main" class="container">
+    <section class="section">
+      <div class="section-head"><h2><i class="fa-solid fa-plane-departure"></i> Flights</h2></div>
+      <div class="grid">
+        <article class="card">
+          <header class="card-head"><h3>Outbound</h3><span class="badge ontime">On time</span></header>
+          <p class="bigline">PRG → BER</p>
+          <p>Fri 14 Mar · <strong>08:25 → 09:35</strong> · LH 1234</p>
+        </article>
+        <article class="card">
+          <header class="card-head"><h3>Return</h3><span class="badge">TBD</span></header>
+          <p class="bigline">BER → PRG</p>
+          <p>Sun 16 Mar · <strong>20:10 → 21:15</strong> · LH 5678</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <button class="foot-action"><i class="fa-solid fa-map"></i><span>Maps</span></button>
+    <button class="foot-action"><i class="fa-solid fa-note-sticky"></i><span>Notes</span></button>
+    <button class="foot-action" id="shareBtn"><i class="fa-solid fa-share-from-square"></i><span>Share</span></button>
+  </footer>
+
+  <script>
+    const modeToggle = document.getElementById('modeToggle');
+    const root = document.documentElement;
+    const stored = localStorage.getItem('theme') || 'light';
+    if (stored === 'dark') root.classList.add('dark');
+    modeToggle.addEventListener('click', () => {
+      root.classList.toggle('dark');
+      localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
